@@ -58,3 +58,19 @@ curl -sS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' --dat
 В `request.json` пример для двух гостей в Вестминстере. Ответ в фунтах за ночь — `{"prediction":249.32}`. Полная схема и интерактивная форма доступны на [странице API](http://127.0.0.1:8000/docs). Некорректные поля возвращают HTTP 422.
 
 Остановить сервис можно командой `docker compose stop`. Перед защитой при уже созданных контейнерах достаточно `docker compose start api`. Для запуска без Docker при наличии локальной модели выполните `uvicorn api:app --port 8000` после остановки контейнера API.
+
+## Эксперименты
+
+```bash
+jupyter nbconvert --execute --inplace --to notebook --ExecutePreprocessor.timeout=180 03_mlflow.ipynb
+mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5001
+```
+
+Вторая команда необязательна. В [интерфейсе MLflow](http://127.0.0.1:5001) откройте `london-nightly-price`. Параметры и метрики хранятся в SQLite, артефакт каждого запуска — в `mlruns`. Сравнение из `mlflow.search_runs` сохранено в ноутбуке. Два запуска используют одни и те же объявления.
+
+| Модель | MAE, £ | RMSE, £ |
+|---|---:|---:|
+| Дерево | 113.61 | 713.70 |
+| Случайный лес | 100.61 | 709.21 |
+
+Для запуска только проверок предусмотрен сокращённый список `requirements-test.txt`. В нём нет MLflow и Jupyter.
