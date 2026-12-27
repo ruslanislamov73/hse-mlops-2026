@@ -20,3 +20,5 @@ mlartifacts/
 *.log
 .idea/
 .vscode/
+!baseline.csv
+!new_sample.csv
