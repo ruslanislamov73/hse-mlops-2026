@@ -2,6 +2,18 @@
 
 Учебный проект по MLOps на объявлениях Inside Airbnb. Оцениваем цену за ночь по характеристикам жилья. Основная метрика — MAE. Она показывает, на сколько денежных единиц в среднем ошибается прогноз.
 
+[Отчёт и результаты](REPORT.md) · [Сценарий защиты](DEFENSE.md) · [Проверки CI](https://github.com/ruslanislamov73/hse-mlops-2026/actions)
+
+## Карта проекта
+
+| Этап | Файлы |
+|---|---|
+| Загрузка и обучение | [data.py](data.py), [01_training.ipynb](01_training.ipynb) |
+| Общий Pipeline | [model.py](model.py), [02_pipeline.ipynb](02_pipeline.ipynb) |
+| Обучение и API | [train.py](train.py), [api.py](api.py), [compose.yaml](compose.yaml), [пример запроса](request.json) |
+| Эксперименты и статистика | [03_mlflow.ipynb](03_mlflow.ipynb), [04_statistics.ipynb](04_statistics.ipynb) |
+| Проверки и панель | [тесты](tests/test_project.py), [workflow](.github/workflows/tests.yml), [app.py](app.py) |
+
 ## Данные и доступ
 
 Нужен Python 3.12. Все команды выполняются из корня репозитория.
