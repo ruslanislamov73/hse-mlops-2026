@@ -2,3 +2,6 @@
 ipykernel==7.4.0
 nbconvert==7.18.0
 -r requirements-api.txt
+mlflow==3.6.0
+SQLAlchemy==2.0.44
+-r requirements-test.txt
