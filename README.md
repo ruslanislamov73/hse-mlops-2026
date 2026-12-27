@@ -2,7 +2,7 @@
 
 Учебный проект по MLOps на объявлениях Inside Airbnb. Оцениваем цену за ночь по характеристикам жилья. Основная метрика — MAE. Она показывает, на сколько денежных единиц в среднем ошибается прогноз.
 
-[Отчёт и результаты](REPORT.md) · [Сценарий защиты](DEFENSE.md) · [Проверки CI](https://github.com/ruslanislamov73/hse-mlops-2026/actions)
+[Отчёт и результаты](REPORT.md) · [Проверки CI](https://github.com/ruslanislamov73/hse-mlops-2026/actions)
 
 ## Карта проекта
 

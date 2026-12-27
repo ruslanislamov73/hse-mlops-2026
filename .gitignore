@@ -22,3 +22,5 @@ mlartifacts/
 .vscode/
 !baseline.csv
 !new_sample.csv
+
+/DEFENSE.md
