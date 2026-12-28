@@ -4,7 +4,7 @@ from pathlib import Path
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
@@ -27,6 +27,7 @@ def metrics(actual, predicted):
     return {
         "mae": mean_absolute_error(actual, predicted),
         "rmse": root_mean_squared_error(actual, predicted),
+        "r2": r2_score(actual, predicted),
     }
 
 
