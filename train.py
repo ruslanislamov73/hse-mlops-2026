@@ -1,22 +1,31 @@
 import os
 from pathlib import Path
 
-from data import read_s3, split_data
+from data import read_s3, split_data, xy
 from model import build_pipeline, metrics, save_model
 
 
 def main():
-    X_train, X_test, y_train, y_test = split_data(read_s3())
+    train, validation, test = split_data(read_s3())
     pipeline = build_pipeline()
-    pipeline.fit(X_train, y_train)
-    predictions = pipeline.predict(X_test)
-    print(f"Train: {len(X_train)}, test: {len(X_test)}")
-    print(metrics(y_test, predictions))
+    pipeline.fit(*xy(train))
+    print(f"Train: {len(train)}, validation: {len(validation)}, test: {len(test)}")
 
     folder = Path(os.getenv("MODEL_DIR", "artifacts"))
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, part, filename in [
+        ("June", validation, "baseline.csv"),
+        ("September", test, "new_sample.csv"),
+    ]:
+        features, actual = xy(part)
+        predictions = pipeline.predict(features)
+        print(name, metrics(actual, predictions))
+        results = actual.to_frame("actual").assign(prediction=predictions)
+        results[["prediction"]].round(2).to_csv(folder / filename, index=False)
+        if name == "September":
+            results.to_csv(folder / "predictions.csv", index=False)
+
     save_model(pipeline, folder / "model.pkl")
-    results = y_test.to_frame("actual").assign(prediction=predictions)
-    results.to_csv(folder / "predictions.csv", index=False)
     print(f"Saved model and predictions to {folder}")
 
 

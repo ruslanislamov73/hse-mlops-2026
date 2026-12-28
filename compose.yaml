@@ -8,7 +8,7 @@ services:
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?Set AWS_SECRET_ACCESS_KEY in .env}
       S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-https://storage.yandexcloud.net}
       S3_BUCKET: ${S3_BUCKET:-mlops26-course-bucket}
-      S3_KEY: ${S3_KEY:-prepared/train.csv}
+      S3_KEY: ${S3_KEY:-prepared/listings.csv}
       MODEL_DIR: /models
     volumes:
       - models:/models
@@ -26,6 +26,7 @@ services:
     depends_on:
       train:
         condition: service_completed_successfully
+        restart: true
 
 volumes:
   models:

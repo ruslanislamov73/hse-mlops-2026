@@ -21,10 +21,14 @@ def read_predictions(file, label):
         st.error(f"Не удалось прочитать CSV. {error}")
         st.stop()
 
-    names = ["prediction", "predictions", "y_pred", "pred", "predicted_price"]
-    column = next((c for c in frame if c.lower().strip() in names), frame.columns[0])
+    names = ["prediction", "predictions", "y_pred", "pred", "predicted_price", "estimated_price", "price_prediction", "прогноз"]
+    column = next((c for c in frame if c.lower().strip() in names), None)
     selected = st.selectbox(f"Прогноз · {label}", frame.columns,
-                            index=frame.columns.get_loc(column), key=label)
+                            index=frame.columns.get_loc(column) if column else (0 if len(frame.columns) == 1 else None),
+                            placeholder="Выберите столбец прогноза", key=label)
+    if selected is None:
+        st.info(f"{label} · укажите столбец прогноза в боковой панели")
+        st.stop()
     raw = frame[selected].astype(str).str.replace(",", ".", regex=False)
     values = pd.to_numeric(raw, errors="coerce")
     values = values[np.isfinite(values)]
@@ -44,9 +48,11 @@ with st.sidebar:
     base_file = st.file_uploader("Базовая выборка", type="csv")
     if base_file is None:
         base_file = Path(__file__).with_name("baseline.csv")
-        st.caption("По умолчанию — прогнозы на тестовой выборке.")
+        st.caption("По умолчанию — июньские прогнозы на новых объявлениях.")
     base = read_predictions(base_file, "База")
     new_file = st.file_uploader("Новая выборка", type="csv")
+    if new_file is None and st.checkbox("Показать сентябрь 2026", value=True):
+        new_file = Path(__file__).with_name("new_sample.csv")
     new = read_predictions(new_file, "Новая")
 
 samples = {"База": base}
